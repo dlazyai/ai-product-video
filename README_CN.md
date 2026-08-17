@@ -4,8 +4,8 @@
 
 <h1>ai-product-video</h1>
 
-[![GitHub stars](https://img.shields.io/github/stars/dlazyAI/ai-product-video)](https://github.com/dlazyAI/ai-product-video/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/dlazyAI/ai-product-video)](https://github.com/dlazyAI/ai-product-video/network/members)
+[![GitHub stars](https://img.shields.io/github/stars/dlazyai/ai-product-video)](https://github.com/dlazyai/ai-product-video/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/dlazyai/ai-product-video)](https://github.com/dlazyai/ai-product-video/network/members)
 [![Gallery](https://img.shields.io/badge/Gallery-在线样片-fb9981)](https://dlazyai.github.io/ai-product-video/)
 
 
@@ -55,18 +55,18 @@ https://github.com/user-attachments/assets/cba2df8a-4b2e-4247-bace-d0b1dea9c2bd
 在 Claude Code / Codex 等 agent 里说：
 
 ```text
-帮我安装这个 skill：https://github.com/dlazyAI/ai-product-video
+帮我安装这个 skill：https://github.com/dlazyai/ai-product-video
 ```
 
 agent 会克隆仓库并链接到 skills 目录。也可以用 [skills](https://skills.sh/) CLI
 或手动安装：
 
 ```bash
-npx skills add dlazyAI/ai-product-video
+npx skills add dlazyai/ai-product-video
 ```
 
 ```bash
-git clone https://github.com/dlazyAI/ai-product-video.git
+git clone https://github.com/dlazyai/ai-product-video.git
 cd ai-product-video
 ln -s "$(pwd)" ~/.claude/skills/ai-product-video   # Claude Code
 # 或

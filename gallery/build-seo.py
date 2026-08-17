@@ -17,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SITE = 'https://dlazyai.github.io/ai-product-video'
-REPO = 'https://github.com/dlazyAI/ai-product-video'
+REPO = 'https://github.com/dlazyai/ai-product-video'
 
 lib = json.loads((HERE / 'api' / 'library.json').read_text(encoding='utf-8'))
 

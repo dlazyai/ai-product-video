@@ -6,10 +6,10 @@ Each shot recipe card documents a motion technique: purpose, energy level, sugge
 
 ## Docs
 
-- [README](https://github.com/dlazyAI/ai-product-video#readme): what the skill does, quick start, showcase videos
-- [SKILL.md](https://github.com/dlazyAI/ai-product-video/blob/main/SKILL.md): agent entry point and core production rules
-- [Production pipeline](https://github.com/dlazyAI/ai-product-video/blob/main/references/pipeline.md): six-stage workflow
-- [Ink Press template](https://github.com/dlazyAI/ai-product-video/blob/main/template/TEMPLATE.md): complete 36.2s promo template
+- [README](https://github.com/dlazyai/ai-product-video#readme): what the skill does, quick start, showcase videos
+- [SKILL.md](https://github.com/dlazyai/ai-product-video/blob/main/SKILL.md): agent entry point and core production rules
+- [Production pipeline](https://github.com/dlazyai/ai-product-video/blob/main/references/pipeline.md): six-stage workflow
+- [Ink Press template](https://github.com/dlazyai/ai-product-video/blob/main/template/TEMPLATE.md): complete 36.2s promo template
 - [Gallery landing](https://dlazyai.github.io/ai-product-video/): what the skill is, categories overview
 - [Shot library](https://dlazyai.github.io/ai-product-video/library.html): browse all shot cards and motion previews
 
