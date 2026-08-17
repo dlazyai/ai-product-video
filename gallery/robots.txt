@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dlazyai.github.io/ai-product-video/sitemap.xml
