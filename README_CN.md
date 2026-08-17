@@ -6,10 +6,9 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/dlazyai/ai-product-video)](https://github.com/dlazyai/ai-product-video/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/dlazyai/ai-product-video)](https://github.com/dlazyai/ai-product-video/network/members)
-[![Gallery](https://img.shields.io/badge/Gallery-在线样片-fb9981)](https://dlazyai.github.io/ai-product-video/)
 
 
-**让 agent 帮你制作电影感产品视频的 skill：152 张镜头配方卡 · 209 个样式 · 209 条动态样片 · 已验收成片模板**
+**让 agent 帮你制作电影感产品视频的 skill：152 张镜头配方卡 · 209 个样式 · 调校过的 Remotion 实现 · 已验收的镜头结构**
 
 [English](README.md) | [中文](README_CN.md) | [日本語](README_JA.md)
 
@@ -20,7 +19,8 @@
 和声音设计，产出一支电影感的宣传片 / 营销视频 / 发布视频 / 功能演示——
 真实页面截图、2.5D 运镜、节奏卡点和电影级 SFX 全部包含。
 
-🖼️ [**在线 Gallery：浏览全部 209 条动态样片 »**](https://dlazyai.github.io/ai-product-video/)
+🖼️ **浏览镜头库** —— 直接读 [`references/shots/`](references/shots/) 里的卡片，
+或在本地跑起可搜索的 Gallery（见[本地运行 Gallery](#本地运行-gallery)）。
 
 ## ✨ 最近更新
 
@@ -32,10 +32,10 @@
 > 驱动、逐帧确定性）+ 动态样片。全部模板化：中性占位文案 + 单一可替换
 > `ACCENT` 强调色变量。
 
-- **2026-07 · 音频库重构**——`bgm/` + `sfx/<类别>/` 两层结构，149 个音效
+- **2026-07 · 音频库重构**——`sfx/<类别>/` 结构，149 个音效
   按场景/材质分 16 类，md5 去重并补回授权 URL。
-- **2026-07 · Gallery 升级**——卡片多类别标签、All 视图平铺按字母排序、
-  自动部署 GitHub Pages（样片 mp4 走 release）。
+- **2026-07 · Gallery 升级**——卡片多类别标签、All 视图平铺按字母排序，
+  静态站点在 `gallery/` 目录里，可本地运行。
 
 ## 🎬 效果预览
 
@@ -46,7 +46,8 @@ https://github.com/user-attachments/assets/cba2df8a-4b2e-4247-bace-d0b1dea9c2bd
 
 ▶️ [在 YouTube 观看高清版](https://youtu.be/gcVvRM_P3SM)
 
-> 在线浏览全部镜头卡与动态样片：**[Gallery](https://dlazyai.github.io/ai-product-video/)**
+> `gallery/` 里的静态画廊在本地能做同样的事：搜索、筛选、切换变体、复制卡名
+> —— 见[本地运行 Gallery](#本地运行-gallery)。
 > —— 支持搜索、筛选、切换样式和多选复制镜头卡名称。
 
 ## 🚀 快速开始
@@ -101,7 +102,7 @@ dlazy -h      # list every tool available to your account
 ```
 
 如果没有指定镜头卡，skill 会先介绍现成成片模板并询问是否采用；
-也可以先在 [Gallery](https://dlazyai.github.io/ai-product-video/) 里挑好镜头再开始。
+也可以先从 [`references/shots/`](references/shots/) 或本地 Gallery 里挑好镜头再开始。
 
 ## 📼 成片模板：Ink Press（墨压）
 
@@ -138,18 +139,19 @@ agent 会替换成目标产品的截图、文案和品牌信息，复现同等�
    会失败。解决：用 `--browser-executable=<本地 chrome-headless-shell 路径>`
    指定本地二进制。
 
-加上这三个参数后，内置模板即可正常渲染。
+加上这三个参数后，采集好自己的素材即可正常渲染。
 
 ## 📦 项目包含什么
 
 | 内容 | 说明 |
 | --- | --- |
 | 152 张镜头配方卡 | 记录用途、能量、建议时长、参数、实现要点与已知坑 |
-| 209 条动态样片 | 覆盖 209 个样式，可在在线 Gallery 中直接预览、搜索和筛选 |
+| 209 条动态样片 | 覆盖 209 个样式，在本地运行的静态 Gallery 里可预览、搜索和筛选（样片用 `gallery/fetch-media.sh` 拉取）|
 | Remotion 参考实现 | 每张卡对应经过调校的 TSX demo，包含实际缓动和时序参数 |
-| 完整成片模板 | 36.2 秒、1920×1080、30fps、10 镜头的纸墨琥珀风产品宣传片 |
+| Ink Press 镜头结构 | 已验收的 36.2 秒 / 1920×1080 / 30fps / 10 镜头宣传片——场景源码随附，原片截图不随附，素材换成你自己的 |
 | 组件与素材 | 2.5D 页面相机、字幕、闪切、数字滚动、音效和素材采集脚本 |
 | 制作方法论 | 从素材采集、风格定调和分镜，到声音设计、节奏卡点与最终验收 |
+| dlazy CLI 集成 | 配乐、补充音效、旁白、逐词字幕、B-roll 生成，全部走一个 CLI |
 
 当前主要面向 Web 与桌面产品宣传片，但镜头卡也可以单独用于功能演示、
 品牌短片、发布视频或其他动态设计项目。
@@ -175,6 +177,19 @@ ai-product-video/
     └── audio/               # 只含 SFX —— BGM 走 `dlazy search_audio`
         └── sfx/<类别>/      # 149 个音效，按场景分 16 类
 ```
+
+### 本地运行 Gallery
+
+Gallery 是 `gallery/` 目录下的静态站点——可搜索全部 152 张卡、按类别筛选、
+切换样式变体、复制想用的卡名：
+
+```bash
+gallery/fetch-media.sh                       # 拉取 209 条动态样片（需要 gh CLI）
+cd gallery && python3 -m http.server 4178    # 打开 http://localhost:4178/library.html
+```
+
+样片（约 1GB）托管在上游项目的 `gallery-media` release 上，`fetch-media.sh`
+从那里拉取。跳过这一步 Gallery 照样能浏览和搜索，只是没有动态预览。
 
 完整工作流和实现要求见 [SKILL.md](SKILL.md)、
 [制作流水线](references/pipeline.md) 与
@@ -218,7 +233,7 @@ Pitch、Miro、Superhuman、Loom** 等产品的宣传片。镜头卡记录的是
   React 视频框架。请注意 Remotion 有自己的
   [许可协议](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md)
   （个人与小团队免费，公司可能需要付费许可）。
-- **[Mixkit](https://mixkit.co/)** —— 库内 SFX 与音乐素材的来源
+- **[Mixkit](https://mixkit.co/)** —— 库内 149 个 SFX 的来源
   （免费商用授权）。
 - 游戏手感与动画社区的公开方法论（如 Vlambeer 的 screenshake 演讲、
   经典动画时序原则），多张镜头卡受其启发。

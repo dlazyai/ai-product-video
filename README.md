@@ -5,10 +5,9 @@
 <h1>ai-product-video</h1>
 
 [![GitHub stars](https://img.shields.io/github/stars/dlazyai/ai-product-video)](https://github.com/dlazyai/ai-product-video/stargazers)
-[![Gallery](https://img.shields.io/badge/Gallery-live%20previews-fb9981)](https://dlazyai.github.io/ai-product-video/)
 
 
-**An agent skill for crafting cinematic product videos: 152 shot recipe cards · 209 styles · 209 motion previews · a production-ready template**
+**An agent skill for crafting cinematic product videos: 152 shot recipe cards · 209 styles · tuned Remotion implementations · a validated shot structure**
 
 [English](README.md) | [中文](README_CN.md) | [日本語](README_JA.md)
 
@@ -20,7 +19,8 @@ sound-designs a cinematic promo, marketing, launch, or demo video with
 [Remotion](https://www.remotion.dev/) — real page captures, 2.5D camera moves,
 beat-synced cuts, and film-grade SFX included.
 
-🖼️ [**Browse all 209 motion previews in the live Gallery »**](https://dlazyai.github.io/ai-product-video/)
+🖼️ **Browse the library** — read the cards in [`references/shots/`](references/shots/),
+or run the searchable Gallery locally (see [Run the Gallery locally](#run-the-gallery-locally)).
 
 ## ✨ What's new
 
@@ -35,11 +35,11 @@ beat-synced cuts, and film-grade SFX included.
 > motion previews. All de-branded: neutral placeholder copy and a single
 > swappable `ACCENT` color variable.
 
-- **2026-07 · Audio library restructure** — `bgm/` + `sfx/<category>/` with 149
-  SFX across 16 scene/material categories, md5-deduplicated with license URLs
-  restored.
-- **2026-07 · Gallery upgrades** — multi-category card tags, flat alphabetized
-  All view, auto-deploy to GitHub Pages with preview mp4s served from a release.
+- **2026-07 · Audio library restructure** — `sfx/<category>/` with 149 SFX across
+  16 scene/material categories, md5-deduplicated with license URLs restored.
+  Music is not bundled here — it comes from `dlazy search_audio`.
+- **2026-07 · Gallery upgrades** — multi-category card tags and a flat,
+  alphabetized All view in the static Gallery under `gallery/`.
 
 ## 🎬 Showcase
 
@@ -51,8 +51,9 @@ https://github.com/user-attachments/assets/cba2df8a-4b2e-4247-bace-d0b1dea9c2bd
 
 ▶️ [Watch in HD on YouTube](https://youtu.be/gcVvRM_P3SM)
 
-> Browse every shot card and motion preview online: **[Gallery](https://dlazyai.github.io/ai-product-video/)**
-> — search, filter, switch between variants, and copy selected shot-card names.
+> The Gallery under `gallery/` does the same offline: search, filter, switch
+> between variants, and copy selected shot-card names — see
+> [Run the Gallery locally](#run-the-gallery-locally).
 
 ## 🚀 Quick start
 
@@ -106,9 +107,9 @@ Use the deck-deal-flyin and row-embed shot cards to present this feature.
 Design a product close-up inspired by spotlight-hero-card.
 ```
 
-If no shot card is specified, the skill introduces the built-in video template
-first and asks whether to use it; you can also pick shots in the
-[Gallery](https://dlazyai.github.io/ai-product-video/) before starting.
+If no shot card is specified, the skill introduces the Ink Press shot structure
+first and asks whether to use it; you can also pick shots from
+[`references/shots/`](references/shots/) or the local Gallery before starting.
 
 ## 📼 Video template: Ink Press
 
@@ -146,18 +147,19 @@ worth knowing:
    headless-shell download is rejected. Fix:
    `--browser-executable=<path-to-local chrome-headless-shell>`.
 
-With these three flags, frame renders from the bundled template work.
+With these three flags, frame renders work once your own captured assets are in place.
 
 ## 📦 What's included
 
 | Content | Description |
 | --- | --- |
 | 152 shot recipe cards | Purpose, energy, suggested duration, parameters, implementation notes, and known pitfalls |
-| 209 motion previews | Covering 209 styles; searchable and filterable in the online Gallery |
+| 209 motion previews | Covering 209 styles; searchable in the static Gallery you run locally (clips pulled by `gallery/fetch-media.sh`) |
 | Remotion implementations | Tuned TSX demos containing the actual easing and timing parameters for each card |
-| Complete video template | A validated 36.2-second, 1920×1080, 30fps product promo with 10 shots |
+| Ink Press shot structure | A validated 36.2s / 1920×1080 / 30fps 10-shot promo — scene source included; its screenshots are not, you capture your own |
 | Components and assets | 2.5D page camera, captions, flash cuts, digit rolls, SFX, and capture scripts |
 | Production methodology | Capture, visual direction, storyboarding, sound design, beat sync, and final QA |
+| dlazy CLI integration | Music, extra SFX, voiceover, word-level captions, and B-roll generation through one CLI |
 
 The toolkit primarily targets web and desktop product promos, while individual
 shot cards can also be used in feature demos, brand films, launch videos, and
@@ -184,6 +186,20 @@ ai-product-video/
     └── audio/               # SFX only — BGM comes from `dlazy search_audio`
         └── sfx/<category>/  # 149 SFX across 16 scene categories
 ```
+
+### Run the Gallery locally
+
+The Gallery is a static site under `gallery/` — search all 152 cards, filter by
+category, switch between style variants, and copy the names you want:
+
+```bash
+gallery/fetch-media.sh                       # pull the 209 preview clips (needs the gh CLI)
+cd gallery && python3 -m http.server 4178    # open http://localhost:4178/library.html
+```
+
+The preview clips (~1 GB) are hosted on the upstream project's `gallery-media`
+release, so `fetch-media.sh` pulls them from there. Skip that step and the
+Gallery still works for browsing and searching — just without the motion previews.
 
 For the complete workflow and implementation requirements, see [SKILL.md](SKILL.md),
 the [production pipeline](references/pipeline.md), and the
@@ -233,8 +249,8 @@ Special thanks to:
   that powers every demo and template here. Note that Remotion has its own
   [license](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md)
   (free for individuals and small teams; companies may need a paid license).
-- **[Mixkit](https://mixkit.co/)** — source of the SFX and music assets bundled
-  under their free commercial license.
+- **[Mixkit](https://mixkit.co/)** — source of the 149 bundled SFX, under their
+  free commercial license.
 - The game-feel and animation communities whose published principles (e.g.
   Vlambeer's screenshake talks, classic animation timing) inform several cards.
 - **Claude Code** — this library itself was built, iterated, and QA'd with an

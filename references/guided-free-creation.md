@@ -123,9 +123,9 @@ Styleframe 用来确认静态视觉语言，不能单独证明缓动、运镜速
 
 ## 5. Gallery 镜头名称解析
 
-Gallery（https://dlazyai.github.io/ai-product-video/）只是用户浏览和挑选
+Gallery（`gallery/` 下的静态站点，本地运行，没有在线版）只是用户浏览和挑选
 动态样片的界面，镜头定义和实现源码已经包含在本仓库。用户不需要描述动画，
-只需复制并提供镜头名。
+只需复制并提供镜头名——他也可以直接从 `references/shots/` 里报卡名。
 
 收到镜头名后按以下顺序处理：
 

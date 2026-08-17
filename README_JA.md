@@ -5,10 +5,9 @@
 <h1>ai-product-video</h1>
 
 [![GitHub stars](https://img.shields.io/github/stars/dlazyai/ai-product-video)](https://github.com/dlazyai/ai-product-video/stargazers)
-[![Gallery](https://img.shields.io/badge/Gallery-live%20previews-fb9981)](https://dlazyai.github.io/ai-product-video/)
 
 
-**映画のような製品動画を制作するためのエージェントスキル：152 種類のショットレシピカード · 209 種類のスタイル · 209 本のモーションプレビュー · 実制作に対応したテンプレート**
+**映画のような製品動画を制作するためのエージェントスキル：152 種類のショットレシピカード · 209 種類のスタイル · 調整済みの Remotion 実装 · 検証済みのショット構成**
 
 [English](README.md) | [中文](README_CN.md) | [日本語](README_JA.md)
 
@@ -19,7 +18,8 @@
 サウンドデザインを行い、[Remotion](https://www.remotion.dev/) を使って映画のようなプロモーション、
 マーケティング、ローンチ、デモ動画を制作します。実際のページキャプチャ、2.5D カメラワーク、
 
-🖼️ [**ライブ Gallery で 209 本のモーションプレビューをすべて見る »**](https://dlazyai.github.io/ai-product-video/)
+🖼️ **ライブラリを見る** —— [`references/shots/`](references/shots/) のカードを直接読むか、
+検索可能な Gallery をローカルで起動します（[Gallery をローカルで実行](#gallery-をローカルで実行)を参照）。
 
 ## ✨ 最新情報
 
@@ -32,10 +32,10 @@
 > 駆動する決定論的レンダリング）+ モーションプレビュー。すべてテンプレート化済み
 > （ニュートラルなプレースホルダー文言 + 差し替え可能な `ACCENT` カラー変数）。
 
-- **2026-07 · 音声ライブラリ再構成**——`bgm/` + `sfx/<カテゴリ>/` の 2 階層、
+- **2026-07 · 音声ライブラリ再構成**——`sfx/<カテゴリ>/` 構成、
   149 個の効果音を 16 カテゴリに分類、md5 重複排除とライセンス URL 復元。
-- **2026-07 · Gallery 強化**——複数カテゴリタグ、フラットな All ビュー、
-  GitHub Pages への自動デプロイ（プレビュー mp4 は release 配信）。
+- **2026-07 · Gallery 強化**——複数カテゴリタグとフラットな All ビュー。
+  静的サイトは `gallery/` にあり、ローカルで実行できます。
 
 ## 🎬 ショーケース
 
@@ -47,7 +47,8 @@ https://github.com/user-attachments/assets/cba2df8a-4b2e-4247-bace-d0b1dea9c2bd
 
 ▶️ [YouTube で HD 版を見る](https://youtu.be/gcVvRM_P3SM)
 
-> すべてのショットカードとモーションプレビューをオンラインで閲覧：**[Gallery](https://dlazyai.github.io/ai-product-video/)**
+> `gallery/` の静的ギャラリーはオフラインでも同じことができます：検索、絞り込み、
+> バリエーション切り替え、カード名のコピー（[Gallery をローカルで実行](#gallery-をローカルで実行)）
 > — 検索、絞り込み、バリエーションの切り替え、選択したショットカード名のコピーが可能です。
 
 ## 🚀 クイックスタート
@@ -105,7 +106,7 @@ Design a product close-up inspired by spotlight-hero-card.
 
 ショットカードを指定しない場合、スキルは最初に内蔵の動画テンプレートを
 紹介し、それを使うか確認します。作業を始める前に
-[Gallery](https://dlazyai.github.io/ai-product-video/) でショットを選ぶこともできます。
+[`references/shots/`](references/shots/) やローカルの Gallery でショットを選ぶこともできます。
 
 ## 📼 動画テンプレート：Ink Press
 
@@ -144,16 +145,17 @@ Use ai-product-video to make a promo for my product with the Ink Press template.
    headless-shell の自動ダウンロードが失敗します。対処:
    `--browser-executable=<ローカルの chrome-headless-shell のパス>` を指定します。
 
-この 3 つのフラグを設定すれば、同梱テンプレートのレンダリングが動作します。
+この 3 つのフラグを設定すれば、自分で取得した素材を配置したうえでレンダリングが動作します。
 
 ## 📦 収録内容
 
 | 内容 | 説明 |
 | --- | --- |
 | 152 種類のショットレシピカード | 目的、エネルギー、推奨時間、パラメータ、実装上の注意点、既知の落とし穴 |
-| 209 本のモーションプレビュー | 209 種類のスタイルを網羅し、オンライン Gallery で検索と絞り込みが可能 |
+| 209 本のモーションプレビュー | 209 種類のスタイルを網羅。ローカルで実行する静的 Gallery で検索・絞り込み可能（クリップは `gallery/fetch-media.sh` で取得）|
 | Remotion 実装 | 各カードの実際のイージングとタイミングパラメータを含む、調整済みの TSX デモ |
-| 完全な動画テンプレート | 検証済みの 36.2 秒、1920×1080、30fps、10 ショットの製品プロモーション |
+| Ink Press のショット構成 | 検証済みの 36.2 秒 / 1920×1080 / 30fps / 10 ショット構成——シーンのソースは同梱、元のスクリーンショットは非同梱（自分で取得）|
+| dlazy CLI 連携 | BGM、追加 SFX、ナレーション、単語単位の字幕、B-roll 生成を 1 つの CLI で |
 | 制作手法 | キャプチャ、ビジュアルディレクション、ストーリーボード、サウンドデザイン、ビート同期、最終 QA |
 
 このツールキットは主に Web およびデスクトップ製品のプロモーションを対象としていますが、
@@ -181,6 +183,20 @@ ai-product-video/
     └── audio/               # 音声アセット
         └── sfx/<カテゴリ>/  # 効果音 149 個、シーン別 16 カテゴリ
 ```
+
+### Gallery をローカルで実行
+
+Gallery は `gallery/` にある静的サイトです。152 枚のカードを検索し、カテゴリで
+絞り込み、スタイルのバリエーションを切り替え、使いたいカード名をコピーできます。
+
+```bash
+gallery/fetch-media.sh                       # 209 本のプレビュークリップを取得（gh CLI が必要）
+cd gallery && python3 -m http.server 4178    # http://localhost:4178/library.html を開く
+```
+
+プレビュークリップ（約 1GB）は上流プロジェクトの `gallery-media` リリースに
+ホストされているため、`fetch-media.sh` はそこから取得します。この手順を省いても
+閲覧と検索は可能で、モーションプレビューが表示されないだけです。
 
 完全なワークフローと実装要件については、[SKILL.md](SKILL.md)、
 [制作パイプライン](references/pipeline.md)、および
@@ -230,7 +246,7 @@ Figma、Framer、Bear、Raycast、Pitch、Miro、Superhuman、Loom** のプロ�
   React ベースの動画フレームワークです。Remotion には独自の
   [ライセンス](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md)
   がある点に注意してください（個人と小規模チームは無料、企業は有料ライセンスが必要な場合があります）。
-- **[Mixkit](https://mixkit.co/)** — 無料の商用ライセンスで収録されている
+- **[Mixkit](https://mixkit.co/)** — 同梱の 149 個の SFX の出典（無料の商用ライセンス）
   SFX と音楽アセットの提供元です。
 - 複数のカードに影響を与えた、ゲームフィールとアニメーションのコミュニティが公開する原則
   （Vlambeer のスクリーンシェイクに関する講演、古典的なアニメーションのタイミングなど）。

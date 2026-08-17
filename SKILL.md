@@ -33,8 +33,9 @@ description: Create cinematic product videos from shot recipe cards, a validated
 - Agent 推荐哪一种模式及其依据和取舍。
 
 然后明确询问：**“根据上面的产品检查，我推荐使用 ×× 模式。要按这个模式继续吗？”**
-同时告知用户：可前往 https://dlazyai.github.io/ai-product-video/
-浏览动态样片，并挑选希望在视频中使用的动效镜头。
+同时告知用户：镜头卡都在 `references/shots/`，也可以在本地跑起画廊挑镜头
+（`gallery/fetch-media.sh` 拉样片后 `cd gallery && python3 -m http.server 4178`，
+打开 library.html）——不要把用户导向任何在线画廊地址，本项目没有部署站点。
 
 用户尚未提供可检查的项目或页面时，简要介绍三种模式再询问；不要仅因 Ink Press
 是现成模板就默认推荐它。
@@ -253,8 +254,8 @@ https://dlazy.com/dashboard/organization/api-key 获取）。
 - `template/` Ink Press 的完整镜头结构与场景源码（36.2s / 1085 帧）。
   **原片截图素材未随本库分发**（那是另一个产品的真实页面），照它的镜头
   结构做、素材换成目标产品自己的，详见 `template/TEMPLATE.md`。
-- `gallery/` 静态画廊：优先直接给用户在线版
-  https://dlazyai.github.io/ai-product-video/library.html ；
-  本地跑则先 `gallery/fetch-media.sh` 拉样片（mp4 不在 git 里），再
-  `cd gallery && python3 -m http.server 4178`。152 卡 209 条动态样片
-  可浏览/搜索/多选复制卡名——适合让用户看着样片挑镜头。
+- `gallery/` 静态画廊（**只有本地版，没有在线站**）：先 `gallery/fetch-media.sh`
+  拉样片（mp4 不在 git 里，托管在上游 release），再
+  `cd gallery && python3 -m http.server 4178` 打开 library.html。152 卡 209 条
+  动态样片可浏览/搜索/多选复制卡名——适合让用户看着样片挑镜头。
+  样片没拉也能用，只是没有动态预览。
