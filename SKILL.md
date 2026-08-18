@@ -191,8 +191,8 @@ https://dlazy.com/dashboard/organization/api-key 获取）。
 | BGM（本库不内置曲库） | `dlazy search_audio --query "<mood>"` |
 | 补充音效（自带 149 个不够时） | `dlazy search_audio --query "<sfx>"` 或 `dlazy keling-sfx -h` |
 | 旁白 TTS | `dlazy -h` → 选，再 `dlazy <tts-tool> -h` |
-| 字幕逐词时间轴 | `dlazy transcribe --source_path <wav> --output_path <json>` |
-| 补充图片 | `dlazy search_image --query "<关键词>"` 或 `dlazy image-generate -h` |
+| 字幕逐词时间轴 | `dlazy fun-asr --audio_url <wav> --format json`（或 `dlazy elevenlabs-stt`），读返回的 `data.words[]` |
+| 补充图片 | `dlazy search_image --query "<关键词>"` 或文生图工具（`dlazy seedream-5.0 -h`、`dlazy jimeng-t2i -h`、`dlazy banana2 -h`）|
 | B-roll 真实运动镜头 | `dlazy -h` → 选一个视频生成工具，再 `dlazy <tool> -h` |
 
 **首次付费调用前先 `dlazy <tool> -h` 确认工具名与参数**——可用工具随账号而变，
@@ -210,7 +210,9 @@ https://dlazy.com/dashboard/organization/api-key 获取）。
    再渲全篇存 `public/narration.wav`。
 3. **真实时长回写分镜**：TTS 实际长度几乎不等于估算值——按它重排镜头帧预算，
    不要让画面先做完再迁就音频。
-4. **字幕**：`dlazy transcribe` 拿逐词时间轴，喂给 `assets/lib/Caption.tsx`。
+4. **字幕**：`dlazy fun-asr --audio_url public/narration.wav --format json` 拿逐词
+   时间轴（媒体字段支持本地路径，CLI 会自动上传），取返回的 `data.words[]`
+   （每项含 `start`/`end`/`text`）喂给 `assets/lib/Caption.tsx`。
 5. **混音**：有旁白时 BGM 压到 0.12–0.18（无旁白是 0.34），SFX 避开人声句子
    的起止帧。
 

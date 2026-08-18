@@ -31,7 +31,7 @@ As required by Apache-2.0 §4(b), the modifications are listed below.
 | File | Change |
 | --- | --- |
 | `SKILL.md` | Skill renamed to `ai-product-video`; added the `## dlazy 工具链` section (CLI setup, tool cheat sheet, optional voiceover flow); BGM sourcing moved to `dlazy search_audio`; JianYing steps removed |
-| `references/pipeline.md` | Stage 6 sources BGM and extra SFX through dlazy; optional voiceover (TTS → real-duration write-back → `dlazy transcribe` captions) documented; JianYing hand-off removed |
+| `references/pipeline.md` | Stage 6 sources BGM and extra SFX through dlazy and defers the optional voiceover flow to the `## dlazy 工具链` section in `SKILL.md`; JianYing hand-off removed |
 | `references/sound-design.md` | BGM selection is now a `dlazy search_audio` query with the upstream selection criteria kept as calibration; `bgm/` directory references removed |
 | `assets/audio/ATTRIBUTION.md` | Notes that music is no longer bundled; upstream's music sourcing table retained for provenance |
 | `template/TEMPLATE.md` | States that the reference film's assets are not bundled and points at the capture step |
