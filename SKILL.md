@@ -5,8 +5,8 @@ description: Create cinematic product videos from shot recipe cards, a validated
 
 # ai-product-video：电影感产品视频制作
 
-一个自包含的制作能力库：152 张镜头配方卡（附 demo 实现源码与动态样片
-画廊）、一支已验收的完整宣传片模板、可复用组件与音频资产、六阶段工作流。
+一个自包含的制作能力库：152 张镜头配方卡（附 demo 实现源码）、一支已验收的
+完整宣传片模板、可复用组件与音频资产、六阶段工作流。
 当前 focus 是 web/桌面产品宣传片，但镜头卡本身是通用动效词汇——
 也可以单独抽卡做任意视频里的单个镜头。
 
@@ -33,9 +33,8 @@ description: Create cinematic product videos from shot recipe cards, a validated
 - Agent 推荐哪一种模式及其依据和取舍。
 
 然后明确询问：**“根据上面的产品检查，我推荐使用 ×× 模式。要按这个模式继续吗？”**
-同时告知用户：镜头卡都在 `references/shots/`，也可以在本地跑起画廊挑镜头
-（`gallery/fetch-media.sh` 拉样片后 `cd gallery && python3 -m http.server 4178`，
-打开 library.html）——不要把用户导向任何在线画廊地址，本项目没有部署站点。
+同时告知用户：152 张镜头卡都在 `references/shots/` 下，按 camera / typography /
+transition / ui-entrance 等类别分目录，可以直接翻目录挑镜头。
 
 用户尚未提供可检查的项目或页面时，简要介绍三种模式再询问；不要仅因 Ink Press
 是现成模板就默认推荐它。
@@ -52,7 +51,7 @@ description: Create cinematic product videos from shot recipe cards, a validated
 **例外二：用户已明确指定要使用或参考某些镜头卡时，镜头约束已经选定。**
 例如“用 `deck-deal-flyin` 和 `row-embed` 做这支视频”或“参考
 `spotlight-hero-card` 的效果”。此时不要介绍模板、也不要询问是否使用模板；
-按 Gallery 名称解析规则确认指定镜头，完整阅读每张卡，并按卡片的“参考实现”
+按镜头卡名称解析规则确认指定镜头，完整阅读每张卡，并按卡片的“参考实现”
 定位准确 demo 源码。单镜头可在目标素材明确后执行；完整宣传片若尚未说明采用
 自主自由创作还是共同创作，只询问这两种模式，指定镜头作为后续制作约束，不自动
 等同于共同创作。
@@ -66,9 +65,8 @@ description: Create cinematic product videos from shot recipe cards, a validated
 3. **完整宣传片（共同创作）**：要参与关键决策 → 读
    `references/guided-free-creation.md`，确认产品简报、需求决策、视觉方向、
    镜头映射和最终分镜；放行后从流水线的最终素材采集继续。
-4. **单镜头/单动效**：从 `references/shots/` 选卡（或让用户在
-   `gallery/` 画廊里挑），读卡全文并按“参考实现”定位准确 demo 源码，
-   适配到目标素材。
+4. **单镜头/单动效**：从 `references/shots/` 选卡（可让用户直接翻类别目录挑），
+   读卡全文并按“参考实现”定位准确 demo 源码，适配到目标素材。
 
 ## 自主自由创作与共同创作的边界
 
@@ -87,8 +85,8 @@ SFX 钉帧、Remotion 工程、渲染和技术 QA。
 
 功能到镜头的映射只是“选用哪些运动语法”，不是完整分镜。共同创作确认映射后，
 Agent 必须继续给出镜头顺序、时长、具体画面、页面状态、素材来源、字幕、转场和
-SFX；只有完整分镜确认后才进入最终素材采集。用户从 Gallery 复制镜头名时，只需
-提供卡名或“卡名 · 样式名”，Agent 负责读取本地配方卡和 demo 源码。
+SFX；只有完整分镜确认后才进入最终素材采集。用户给出镜头名时，只需提供卡名
+或“卡名 · 样式名”，Agent 负责读取本地配方卡和 demo 源码。
 
 ## 核心理念
 
@@ -133,8 +131,8 @@ SFX；只有完整分镜确认后才进入最终素材采集。用户从 Gallery
    配了 BGM 的片子终渲固定交付两版：带 BGM 版 + 无 BGM 版（保留 SFX），
    靠 `bgm` inputProp 从同一时间线渲出，方便用户后期自配音乐。
 
-6. **用镜头卡动效必须先解析 Gallery 索引并读准确的 demo 实现代码。**
-   先用 `gallery/api/library.json` 校验卡名与 `style-key`，再按卡片文档的
+6. **用镜头卡动效必须先定位准确的 demo 实现代码。**
+   先在 `references/shots/` 下确认卡名与卡内样式名，再按卡片文档的
    “参考实现”定位具体 TSX。配方卡给的是语义和参数表，准确的 demo 源码
    才是调校过的参数真相（缓动、时值
    配比、摘罩时机、已知坑的规避写法）。允许适配性改动，但卡上
@@ -150,7 +148,7 @@ SFX；只有完整分镜确认后才进入最终素材采集。用户从 Gallery
    `npx remotion still` 出静帧自检、每轮修改后整片渲染 + ffmpeg
    抽帧回看；交付前必须派一个干净上下文的 subagent 做独立终检。审查输入
    包含成片、关键帧、产品简报、需求到执行决策表、当前模式确认或记录的视觉方向/styleframe、功能到镜头映射、
-   Gallery 卡名/变体、准确 demo TSX、Gallery 参考样片/抽帧、最终分镜、选中的镜头卡和
+   镜头卡名/变体、准确 demo TSX、最终分镜、选中的镜头卡和
    审美准则；按 `references/final-review.md`
    同时检查方案一致性、功能完整性、镜头还原度、视觉/音频技术质量和数据安全，
    逐条出带帧号证据的报告。制作者对自己的产出有确认偏差，首检永远不能交给用户。
@@ -256,8 +254,4 @@ https://dlazy.com/dashboard/organization/api-key 获取）。
 - `template/` Ink Press 的完整镜头结构与场景源码（36.2s / 1085 帧）。
   **原片截图素材未随本库分发**（那是另一个产品的真实页面），照它的镜头
   结构做、素材换成目标产品自己的，详见 `template/TEMPLATE.md`。
-- `gallery/` 静态画廊（**只有本地版，没有在线站**）：先 `gallery/fetch-media.sh`
-  拉样片（mp4 不在 git 里，托管在上游 release），再
-  `cd gallery && python3 -m http.server 4178` 打开 library.html。152 卡 209 条
-  动态样片可浏览/搜索/多选复制卡名——适合让用户看着样片挑镜头。
   样片没拉也能用，只是没有动态预览。

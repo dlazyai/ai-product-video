@@ -20,40 +20,34 @@ sound-designs a cinematic promo, marketing, launch, or demo video with
 beat-synced cuts, and film-grade SFX included.
 
 🖼️ **Browse the library** — read the cards in [`references/shots/`](references/shots/),
-or run the searchable Gallery locally (see [Run the Gallery locally](#run-the-gallery-locally)).
+grouped into 10 functional categories.
 
 ## ✨ What's new
 
 > [!IMPORTANT]
 > ### 🆕 2026-08 · 48 new shot recipe cards
-> The library grows from 104 to **152 cards / 209 previews**. Distilled from
+> The library grows from 104 to **152 cards / 209 style variants**. Distilled from
 > 209 candidate motions through eight rounds of frame-by-frame review against
-> reference footage, then folded into the regular Gallery categories with full
+> reference footage, then folded into the regular categories with full
 > recipe cards, native Remotion components
 > (`demos/<category>/<name>/<Component>.tsx`, deterministic and driven by the
-> normalized progress `t` — see demos/README.md for the wiring snippet), and
-> motion previews. All de-branded: neutral placeholder copy and a single
+> normalized progress `t` — see demos/README.md for the wiring snippet).
+> All de-branded: neutral placeholder copy and a single
 > swappable `ACCENT` color variable.
 
 - **2026-07 · Audio library restructure** — `sfx/<category>/` with 149 SFX across
   16 scene/material categories, md5-deduplicated with license URLs restored.
   Music is not bundled here — it comes from `dlazy search_audio`.
-- **2026-07 · Gallery upgrades** — multi-category card tags and a flat,
-  alphabetized All view in the static Gallery under `gallery/`.
 
 ## 🎬 Showcase
 
-The 38-second Gallery intro below was itself produced with this skill —
+The 38-second library intro below was itself produced with this skill —
 storyboard, shot implementation, and sound design were all done by an agent
 following the toolkit's methodology:
 
 https://github.com/user-attachments/assets/cba2df8a-4b2e-4247-bace-d0b1dea9c2bd
 
 ▶️ [Watch in HD on YouTube](https://youtu.be/gcVvRM_P3SM)
-
-> The Gallery under `gallery/` does the same offline: search, filter, switch
-> between variants, and copy selected shot-card names — see
-> [Run the Gallery locally](#run-the-gallery-locally).
 
 ## 🚀 Quick start
 
@@ -109,7 +103,7 @@ Design a product close-up inspired by spotlight-hero-card.
 
 If no shot card is specified, the skill introduces the Ink Press shot structure
 first and asks whether to use it; you can also pick shots from
-[`references/shots/`](references/shots/) or the local Gallery before starting.
+[`references/shots/`](references/shots/) before starting.
 
 ## 📼 Video template: Ink Press
 
@@ -154,7 +148,7 @@ With these three flags, frame renders work once your own captured assets are in 
 | Content | Description |
 | --- | --- |
 | 152 shot recipe cards | Purpose, energy, suggested duration, parameters, implementation notes, and known pitfalls |
-| 209 motion previews | Covering 209 styles; searchable in the static Gallery you run locally (clips pulled by `gallery/fetch-media.sh`) |
+| 209 style variants | The 152 cards cover 209 distinct style variants, each mapped to its own Remotion demo |
 | Remotion implementations | Tuned TSX demos containing the actual easing and timing parameters for each card |
 | Ink Press shot structure | A validated 36.2s / 1920×1080 / 30fps 10-shot promo — scene source included; its screenshots are not, you capture your own |
 | Components and assets | 2.5D page camera, captions, flash cuts, digit rolls, SFX, and capture scripts |
@@ -178,7 +172,6 @@ ai-product-video/
 │   ├── music-beat-sync.md   # BGM analysis and beat-sync methodology
 │   └── sound-design.md      # Sound-design guidance and examples
 ├── demos/                   # Remotion reference implementations (same categories)
-├── gallery/                 # Static motion-preview Gallery
 ├── template/                # Reference film: shot structure + scene source (assets not bundled)
 └── assets/
     ├── lib/                 # Reusable Remotion components
@@ -186,20 +179,6 @@ ai-product-video/
     └── audio/               # SFX only — BGM comes from `dlazy search_audio`
         └── sfx/<category>/  # 149 SFX across 16 scene categories
 ```
-
-### Run the Gallery locally
-
-The Gallery is a static site under `gallery/` — search all 152 cards, filter by
-category, switch between style variants, and copy the names you want:
-
-```bash
-gallery/fetch-media.sh                       # pull the 209 preview clips (needs the gh CLI)
-cd gallery && python3 -m http.server 4178    # open http://localhost:4178/library.html
-```
-
-The preview clips (~1 GB) are hosted on the upstream project's `gallery-media`
-release, so `fetch-media.sh` pulls them from there. Skip that step and the
-Gallery still works for browsing and searching — just without the motion previews.
 
 For the complete workflow and implementation requirements, see [SKILL.md](SKILL.md),
 the [production pipeline](references/pipeline.md), and the

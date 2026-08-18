@@ -18,38 +18,32 @@
 サウンドデザインを行い、[Remotion](https://www.remotion.dev/) を使って映画のようなプロモーション、
 マーケティング、ローンチ、デモ動画を制作します。実際のページキャプチャ、2.5D カメラワーク、
 
-🖼️ **ライブラリを見る** —— [`references/shots/`](references/shots/) のカードを直接読むか、
-検索可能な Gallery をローカルで起動します（[Gallery をローカルで実行](#gallery-をローカルで実行)を参照）。
+🖼️ **ライブラリを見る** —— [`references/shots/`](references/shots/) のカードを直接読みます。
+10 個の機能カテゴリごとにディレクトリ分けされています。
 
 ## ✨ 最新情報
 
 > [!IMPORTANT]
 > ### 🆕 2026-08 · ショットレシピカード 48 枚を新規追加
-> ライブラリは 104 枚から **152 カード / 209 プレビュー**に拡充。209 候補
+> ライブラリは 104 枚から **152 カード / 209 スタイル**に拡充。209 候補
 > から参照映像とのフレーム単位比較レビューを 8 ラウンド重ねて厳選し、
 > 既存カテゴリに統合：完全なレシピカード + ネイティブ Remotion コンポーネント
 > （`demos/<カテゴリ>/<カード名>/<Component>.tsx`、正規化された進行度 t で
-> 駆動する決定論的レンダリング）+ モーションプレビュー。すべてテンプレート化済み
+> 駆動する決定論的レンダリング）。すべてテンプレート化済み
 > （ニュートラルなプレースホルダー文言 + 差し替え可能な `ACCENT` カラー変数）。
 
 - **2026-07 · 音声ライブラリ再構成**——`sfx/<カテゴリ>/` 構成、
   149 個の効果音を 16 カテゴリに分類、md5 重複排除とライセンス URL 復元。
-- **2026-07 · Gallery 強化**——複数カテゴリタグとフラットな All ビュー。
-  静的サイトは `gallery/` にあり、ローカルで実行できます。
 
 ## 🎬 ショーケース
 
-以下の 38 秒間の Gallery 紹介動画も、このスキルで制作されました。
+以下の 38 秒間のライブラリ紹介動画も、このスキルで制作されました。
 ストーリーボード、ショットの実装、サウンドデザインのすべてを、エージェントが
 ツールキットの手法に沿って行っています。
 
 https://github.com/user-attachments/assets/cba2df8a-4b2e-4247-bace-d0b1dea9c2bd
 
 ▶️ [YouTube で HD 版を見る](https://youtu.be/gcVvRM_P3SM)
-
-> `gallery/` の静的ギャラリーはオフラインでも同じことができます：検索、絞り込み、
-> バリエーション切り替え、カード名のコピー（[Gallery をローカルで実行](#gallery-をローカルで実行)）
-> — 検索、絞り込み、バリエーションの切り替え、選択したショットカード名のコピーが可能です。
 
 ## 🚀 クイックスタート
 
@@ -106,7 +100,7 @@ Design a product close-up inspired by spotlight-hero-card.
 
 ショットカードを指定しない場合、スキルは最初に内蔵の動画テンプレートを
 紹介し、それを使うか確認します。作業を始める前に
-[`references/shots/`](references/shots/) やローカルの Gallery でショットを選ぶこともできます。
+[`references/shots/`](references/shots/) でショットを選ぶこともできます。
 
 ## 📼 動画テンプレート：Ink Press
 
@@ -152,7 +146,7 @@ Use ai-product-video to make a promo for my product with the Ink Press template.
 | 内容 | 説明 |
 | --- | --- |
 | 152 種類のショットレシピカード | 目的、エネルギー、推奨時間、パラメータ、実装上の注意点、既知の落とし穴 |
-| 209 本のモーションプレビュー | 209 種類のスタイルを網羅。ローカルで実行する静的 Gallery で検索・絞り込み可能（クリップは `gallery/fetch-media.sh` で取得）|
+| 209 種類のスタイルバリエーション | 152 枚のカードが 209 種類のスタイルを網羅し、各スタイルが個別の Remotion デモに対応 |
 | Remotion 実装 | 各カードの実際のイージングとタイミングパラメータを含む、調整済みの TSX デモ |
 | Ink Press のショット構成 | 検証済みの 36.2 秒 / 1920×1080 / 30fps / 10 ショット構成——シーンのソースは同梱、元のスクリーンショットは非同梱（自分で取得）|
 | dlazy CLI 連携 | BGM、追加 SFX、ナレーション、単語単位の字幕、B-roll 生成を 1 つの CLI で |
@@ -175,7 +169,6 @@ ai-product-video/
 │   ├── music-beat-sync.md   # BGM analysis and beat-sync methodology
 │   └── sound-design.md      # Sound-design guidance and examples
 ├── demos/                   # Remotion reference implementations for shot cards
-├── gallery/                 # Static motion-preview Gallery
 ├── template/                # Reference film: shot structure + scene source (assets not bundled)
 └── assets/
     ├── lib/                 # Reusable Remotion components
@@ -183,20 +176,6 @@ ai-product-video/
     └── audio/               # 音声アセット
         └── sfx/<カテゴリ>/  # 効果音 149 個、シーン別 16 カテゴリ
 ```
-
-### Gallery をローカルで実行
-
-Gallery は `gallery/` にある静的サイトです。152 枚のカードを検索し、カテゴリで
-絞り込み、スタイルのバリエーションを切り替え、使いたいカード名をコピーできます。
-
-```bash
-gallery/fetch-media.sh                       # 209 本のプレビュークリップを取得（gh CLI が必要）
-cd gallery && python3 -m http.server 4178    # http://localhost:4178/library.html を開く
-```
-
-プレビュークリップ（約 1GB）は上流プロジェクトの `gallery-media` リリースに
-ホストされているため、`fetch-media.sh` はそこから取得します。この手順を省いても
-閲覧と検索は可能で、モーションプレビューが表示されないだけです。
 
 完全なワークフローと実装要件については、[SKILL.md](SKILL.md)、
 [制作パイプライン](references/pipeline.md)、および

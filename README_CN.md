@@ -20,35 +20,30 @@
 真实页面截图、2.5D 运镜、节奏卡点和电影级 SFX 全部包含。
 
 🖼️ **浏览镜头库** —— 直接读 [`references/shots/`](references/shots/) 里的卡片，
-或在本地跑起可搜索的 Gallery（见[本地运行 Gallery](#本地运行-gallery)）。
+按 10 个功能类别分目录。
 
 ## ✨ 最近更新
 
 > [!IMPORTANT]
 > ### 🆕 2026-08 · 新增 48 张镜头配方卡
-> 卡库从 104 张扩充到 **152 卡 / 209 条样片**。由 209 个候选动效经八轮
-> 与参考片逐帧比对评审收敛而来，按既有类别并入 Gallery：完整配方卡 +
+> 卡库从 104 张扩充到 **152 卡 / 209 个样式**。由 209 个候选动效经八轮
+> 与参考片逐帧比对评审收敛而来，按既有类别并入卡库：完整配方卡 +
 > 原生 Remotion 组件（`demos/<类别>/<卡名>/<组件>.tsx`，归一化进度 t
-> 驱动、逐帧确定性）+ 动态样片。全部模板化：中性占位文案 + 单一可替换
+> 驱动、逐帧确定性）。全部模板化：中性占位文案 + 单一可替换
 > `ACCENT` 强调色变量。
 
 - **2026-07 · 音频库重构**——`sfx/<类别>/` 结构，149 个音效
   按场景/材质分 16 类，md5 去重并补回授权 URL。
-- **2026-07 · Gallery 升级**——卡片多类别标签、All 视图平铺按字母排序，
-  静态站点在 `gallery/` 目录里，可本地运行。
 
 ## 🎬 效果预览
 
-下面这支 38 秒的 Gallery 介绍片，本身就是用这个 skill 制作的——
+下面这支 38 秒的镜头库介绍片，本身就是用这个 skill 制作的——
 从分镜、镜头实现到声音设计，全部由 agent 按库内方法论完成：
 
 https://github.com/user-attachments/assets/cba2df8a-4b2e-4247-bace-d0b1dea9c2bd
 
 ▶️ [在 YouTube 观看高清版](https://youtu.be/gcVvRM_P3SM)
 
-> `gallery/` 里的静态画廊在本地能做同样的事：搜索、筛选、切换变体、复制卡名
-> —— 见[本地运行 Gallery](#本地运行-gallery)。
-> —— 支持搜索、筛选、切换样式和多选复制镜头卡名称。
 
 ## 🚀 快速开始
 
@@ -102,7 +97,7 @@ dlazy -h      # list every tool available to your account
 ```
 
 如果没有指定镜头卡，skill 会先介绍现成成片模板并询问是否采用；
-也可以先从 [`references/shots/`](references/shots/) 或本地 Gallery 里挑好镜头再开始。
+也可以先从 [`references/shots/`](references/shots/) 里挑好镜头再开始。
 
 ## 📼 成片模板：Ink Press（墨压）
 
@@ -146,7 +141,7 @@ agent 会替换成目标产品的截图、文案和品牌信息，复现同等�
 | 内容 | 说明 |
 | --- | --- |
 | 152 张镜头配方卡 | 记录用途、能量、建议时长、参数、实现要点与已知坑 |
-| 209 条动态样片 | 覆盖 209 个样式，在本地运行的静态 Gallery 里可预览、搜索和筛选（样片用 `gallery/fetch-media.sh` 拉取）|
+| 209 个样式变体 | 152 张卡共覆盖 209 个样式变体，每个变体都对应一份 Remotion demo |
 | Remotion 参考实现 | 每张卡对应经过调校的 TSX demo，包含实际缓动和时序参数 |
 | Ink Press 镜头结构 | 已验收的 36.2 秒 / 1920×1080 / 30fps / 10 镜头宣传片——场景源码随附，原片截图不随附，素材换成你自己的 |
 | 组件与素材 | 2.5D 页面相机、字幕、闪切、数字滚动、音效和素材采集脚本 |
@@ -169,7 +164,6 @@ ai-product-video/
 │   ├── music-beat-sync.md   # BGM 节奏分析与卡点方法
 │   └── sound-design.md      # 声音设计方法与判例
 ├── demos/                   # 镜头卡的 Remotion 参考实现（同类别目录）
-├── gallery/                 # 在线样片画廊的静态站点
 ├── template/                # 参考片的镜头结构与场景源码（原片素材未随附）
 └── assets/
     ├── lib/                 # 可复制使用的 Remotion 组件
@@ -177,19 +171,6 @@ ai-product-video/
     └── audio/               # 只含 SFX —— BGM 走 `dlazy search_audio`
         └── sfx/<类别>/      # 149 个音效，按场景分 16 类
 ```
-
-### 本地运行 Gallery
-
-Gallery 是 `gallery/` 目录下的静态站点——可搜索全部 152 张卡、按类别筛选、
-切换样式变体、复制想用的卡名：
-
-```bash
-gallery/fetch-media.sh                       # 拉取 209 条动态样片（需要 gh CLI）
-cd gallery && python3 -m http.server 4178    # 打开 http://localhost:4178/library.html
-```
-
-样片（约 1GB）托管在上游项目的 `gallery-media` release 上，`fetch-media.sh`
-从那里拉取。跳过这一步 Gallery 照样能浏览和搜索，只是没有动态预览。
 
 完整工作流和实现要求见 [SKILL.md](SKILL.md)、
 [制作流水线](references/pipeline.md) 与
