@@ -4,7 +4,7 @@
 
 <h1>ai-product-video</h1>
 
-[![GitHub stars](https://img.shields.io/github/stars/dlazyai/ai-product-video)](https://github.com/dlazyai/ai-product-video/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/dlazy-ai/ai-product-video)](https://github.com/dlazy-ai/ai-product-video/stargazers)
 
 
 **An agent skill for crafting cinematic product videos: 152 shot recipe cards · 209 styles · tuned Remotion implementations · a validated shot structure**
@@ -55,18 +55,18 @@ https://github.com/user-attachments/assets/cba2df8a-4b2e-4247-bace-d0b1dea9c2bd
 In Claude Code / Codex or a similar agent, just say:
 
 ```text
-Install this skill for me: https://github.com/dlazyai/ai-product-video
+Install this skill for me: https://github.com/dlazy-ai/ai-product-video
 ```
 
 The agent will clone the repo and link it into your skills directory. Or install
 with the [skills](https://skills.sh/) CLI / manually:
 
 ```bash
-npx skills add dlazyai/ai-product-video
+npx skills add dlazy-ai/ai-product-video
 ```
 
 ```bash
-git clone https://github.com/dlazyai/ai-product-video.git
+git clone https://github.com/dlazy-ai/ai-product-video.git
 cd ai-product-video
 ln -s "$(pwd)" ~/.claude/skills/ai-product-video   # Claude Code
 # or
